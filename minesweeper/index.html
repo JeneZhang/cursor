@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>扫雷</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p class="back">
+      <a href="../games/index.html">返回合集</a>
+    </p>
+
+    <main class="panel">
+      <header class="hero">
+        <p class="eyebrow">经典小游戏</p>
+        <h1>扫雷</h1>
+        <p class="lead">左键翻开，右键插旗。数字格上双击，周围旗数对了就会展开。</p>
+      </header>
+
+      <div class="toolbar" role="group" aria-label="难度">
+        <button type="button" class="diff" data-difficulty="beginner">初级 9×9</button>
+        <button type="button" class="diff" data-difficulty="intermediate">中级 16×16</button>
+        <button type="button" class="diff" data-difficulty="expert">高级 30×16</button>
+      </div>
+
+      <section class="hud" aria-label="对局信息">
+        <div class="meter">
+          <span class="meter-label">剩余地雷</span>
+          <strong id="mine-count">010</strong>
+        </div>
+        <button type="button" id="restart-btn" class="restart" title="重新开始">重开</button>
+        <div class="meter">
+          <span class="meter-label">用时</span>
+          <strong id="timer">000</strong>
+        </div>
+      </section>
+
+      <p id="best-time" class="best">最佳用时：暂无</p>
+      <p id="message" class="message" role="status" aria-live="polite">选好地雷难度，点开第一格开始。</p>
+
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="扫雷棋盘"></div>
+      </div>
+    </main>
+
+    <script src="game.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
