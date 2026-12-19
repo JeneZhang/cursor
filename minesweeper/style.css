@@ -1,0 +1,228 @@
+:root {
+  --bg: #d9d3c5;
+  --panel: #c0c0c0;
+  --panel-dark: #808080;
+  --panel-light: #ffffff;
+  --ink: #1f1f1f;
+  --muted: #4a463f;
+  --accent: #000080;
+  --danger: #b00000;
+  --win: #0b6b2c;
+  --cell: 28px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 0%, #efe8d8 0, transparent 36%),
+    radial-gradient(circle at 90% 10%, #cfc6b4 0, transparent 30%),
+    var(--bg);
+  padding: 20px 12px 40px;
+}
+
+.back {
+  width: min(960px, 100%);
+  margin: 0 auto 12px;
+}
+
+.back a {
+  color: var(--accent);
+}
+
+.panel {
+  width: min(960px, 100%);
+  margin: 0 auto;
+  background: var(--panel);
+  border-top: 3px solid var(--panel-light);
+  border-left: 3px solid var(--panel-light);
+  border-right: 3px solid var(--panel-dark);
+  border-bottom: 3px solid var(--panel-dark);
+  padding: 16px;
+}
+
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+}
+
+.eyebrow,
+.lead,
+.best,
+.message {
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  font-size: 13px;
+}
+
+.lead,
+.best {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.diff,
+.restart {
+  background: var(--panel);
+  border-top: 2px solid var(--panel-light);
+  border-left: 2px solid var(--panel-light);
+  border-right: 2px solid var(--panel-dark);
+  border-bottom: 2px solid var(--panel-dark);
+  padding: 6px 12px;
+}
+
+.diff.active,
+.diff:active,
+.restart:active {
+  border-top-color: var(--panel-dark);
+  border-left-color: var(--panel-dark);
+  border-right-color: var(--panel-light);
+  border-bottom-color: var(--panel-light);
+}
+
+.diff.active {
+  font-weight: 700;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--panel);
+  border-top: 2px solid var(--panel-dark);
+  border-left: 2px solid var(--panel-dark);
+  border-right: 2px solid var(--panel-light);
+  border-bottom: 2px solid var(--panel-light);
+  padding: 8px 10px;
+}
+
+.meter {
+  min-width: 88px;
+}
+
+.meter-label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.meter strong {
+  display: inline-block;
+  min-width: 3.2em;
+  padding: 2px 6px;
+  background: #000;
+  color: #ff2a2a;
+  font-family: "Courier New", monospace;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+}
+
+.restart {
+  min-width: 72px;
+  font-weight: 700;
+}
+
+.best,
+.message {
+  margin-top: 10px;
+}
+
+.message {
+  min-height: 1.5em;
+  font-weight: 700;
+}
+
+.message.win {
+  color: var(--win);
+}
+
+.message.lose {
+  color: var(--danger);
+}
+
+.board-wrap {
+  margin-top: 12px;
+  overflow: auto;
+}
+
+.board {
+  display: grid;
+  width: max-content;
+  background: var(--panel);
+  border-top: 3px solid var(--panel-dark);
+  border-left: 3px solid var(--panel-dark);
+  border-right: 3px solid var(--panel-light);
+  border-bottom: 3px solid var(--panel-light);
+  user-select: none;
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  background: var(--panel);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: var(--cell);
+  text-align: center;
+}
+
+.cell.hidden,
+.cell.flagged {
+  border-top: 2px solid var(--panel-light);
+  border-left: 2px solid var(--panel-light);
+  border-right: 2px solid var(--panel-dark);
+  border-bottom: 2px solid var(--panel-dark);
+}
+
+.cell.revealed {
+  border: 1px solid #9a9a9a;
+  background: #bdbdbd;
+}
+
+.cell.exploded {
+  background: #e23b3b;
+}
+
+.cell.n1 { color: #0000ff; }
+.cell.n2 { color: #008000; }
+.cell.n3 { color: #ff0000; }
+.cell.n4 { color: #000080; }
+.cell.n5 { color: #800000; }
+.cell.n6 { color: #008080; }
+.cell.n7 { color: #000000; }
+.cell.n8 { color: #808080; }
+
+@media (max-width: 640px) {
+  :root {
+    --cell: 24px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
